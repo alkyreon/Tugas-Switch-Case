@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Website Predikat Nilai SMKN 3 Palu</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #0b0c10;
+            color: #c5c6c7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #66fcf1;
+            text-shadow: 0 0 10px #45a29e;
+            margin-bottom: 30px;
+            animation: glowText 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowText {
+            from {
+                text-shadow: 0 0 5px #45a29e, 0 0 10px #45a29e, 0 0 20px #45a29e;
+            }
+            to {
+                text-shadow: 0 0 15px #66fcf1, 0 0 30px #66fcf1, 0 0 40px #66fcf1;
+            }
+        }
+
+        form {
+            background: #1f2833;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px #45a29e;
+            max-width: 400px;
+            width: 100%;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            color: #66fcf1;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 8px;
+            background: #0b0c10;
+            color: #c5c6c7;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            box-shadow: 0 0 10px #45a29e;
+        }
+
+        input[type="submit"] {
+            background: linear-gradient(135deg, #45a29e 0%, #66fcf1 100%);
+            color: #0b0c10;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 0 10px #45a29e;
+        }
+
+        input[type="submit"]:hover {
+            background: linear-gradient(135deg, #66fcf1 0%, #45a29e 100%);
+            box-shadow: 0 0 20px #66fcf1;
+            transform: translateY(-3px);
+        }
+
+        input[type="submit"]:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <h2>Sistem Penilaian Siswa SMKN 3 Palu</h2>
+    <form action="switch.php" method="post">
+        <label>Masukan nama lengkap:</label>
+        <input type="text" name="nama" required /><br /><br />
+        <label>Kelas:</label>
+        <select name="pilihan" required>
+            <option value="pilih" disabled selected>Pilih Kelas</option>
+            <option value="A">XI A</option>
+            <option value="B">XI B</option>
+            <option value="C">XI C</option>
+            <option value="D">XI D</option>
+            <option value="E">XI E</option>
+            <option value="F">XI F</option>
+            <option value="G">XI G</option>
+            <option value="H">XI H</option>
+            <option value="I">XI I</option>
+            <option value="J">XI J</option>
+        </select>
+        <br /><br />
+        <label>Masukan Nilai:</label>
+        <input type="number" name="nilai" required /><br /><br />
+        <input type="submit" value="Submit" />
+    </form>
+</body>
+</html>
